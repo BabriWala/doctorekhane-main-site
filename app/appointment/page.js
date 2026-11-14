@@ -44,7 +44,17 @@ export default function AppointmentPage() {
   }, [doctorId, doctors]);
 
   const doctor = useMemo(() => doctors.find((item) => (item.id || item._id) === doctorId), [doctors, doctorId]);
-  const update = (field, value) => setForm((current) => ({ ...current, [field]: value, ...(["appointmentDate", "chamberId"].includes(field) ? { timeSlot: "" } : {}) }));
+  const update = (field, value) => setForm((current) => {
+    const next = { ...current, [field]: value };
+    if (["appointmentDate", "chamberId"].includes(field)) next.timeSlot = "";
+    // Suggest a date only when choosing a chamber, never while editing the date.
+    if (field === "chamberId" && value) {
+      const chamber = doctor?.chambers?.find((item) => String(item._id) === value);
+      const selectedDay = current.appointmentDate && new Date(current.appointmentDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
+      if (chamber && selectedDay !== chamber.day) next.appointmentDate = nextDateForDay(chamber.day);
+    }
+    return next;
+  });
   const availableTimes = useMemo(() => {
     if (!form.appointmentDate || !doctor) return [];
     const day = new Date(form.appointmentDate + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
@@ -58,19 +68,14 @@ export default function AppointmentPage() {
     return [...times].sort();
   }, [doctor, form.appointmentDate, form.chamberId]);
 
-  useEffect(() => {
-    if (!form.chamberId || !doctor) return;
-    const chamber = doctor.chambers?.find((item) => String(item._id) === form.chamberId);
-    if (!chamber) return;
-    const selectedDay = form.appointmentDate && new Date(`${form.appointmentDate}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" });
-    if (selectedDay !== chamber.day) setForm((current) => ({ ...current, appointmentDate: nextDateForDay(chamber.day), timeSlot: "" }));
-  }, [doctor, form.chamberId, form.appointmentDate]);
-
   const submit = async (event) => {
     event.preventDefault();
     setError("");
     if (!doctorId || !form.patientName || !form.patientPhone || !form.appointmentDate || !form.timeSlot) {
       setError("Please complete the doctor, patient, date, and time fields."); return;
+    }
+    if (!availableTimes.includes(form.timeSlot)) {
+      setError("Please choose a date and time when the doctor is available."); return;
     }
     setSubmitting(true);
     try {
