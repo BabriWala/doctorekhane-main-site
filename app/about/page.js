@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage as useInterfaceLanguage } from "@/lib/localization/language";
 import { SITE_PHONE, SITE_EMAIL, SITE_ADDRESS, EMERGENCY_PHONE } from "@/lib/contact";
 
 import { useState } from "react";
@@ -47,6 +48,8 @@ const staggerContainer = {
 };
 
 export default function AboutPage() {
+  const { t: _t, locale: _locale } = useInterfaceLanguage();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -151,11 +154,9 @@ export default function AboutPage() {
           >
             <Heart className="w-16 h-16 text-sky-600 mx-auto mb-6" />
             <h1 className="text-4xl md:text-6xl font-bold text-sky-900 mb-4">
-              আমাদের সম্পর্কে
-            </h1>
+              {_t("আমাদের সম্পর্কে")}</h1>
             <p className="text-xl md:text-2xl text-sky-700 max-w-3xl mx-auto">
-              আমরা কেন এই প্ল্যাটফর্ম তৈরি করেছি
-            </p>
+              {_t("আমরা কেন এই প্ল্যাটফর্ম তৈরি করেছি")}</p>
           </motion.div>
         </div>
       </motion.section>
@@ -171,8 +172,7 @@ export default function AboutPage() {
         >
           <motion.div variants={fadeInUp} className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-sky-900 mb-4">
-              আমাদের লক্ষ্য ও উদ্দেশ্য
-            </h2>
+              {_t("আমাদের লক্ষ্য ও উদ্দেশ্য")}</h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -181,15 +181,11 @@ export default function AboutPage() {
                 <CardHeader className="text-center">
                   <Target className="w-12 h-12 text-sky-600 mx-auto mb-4" />
                   <CardTitle className="text-2xl text-sky-900">
-                    আমাদের লক্ষ্য
-                  </CardTitle>
+                    {_t("আমাদের লক্ষ্য")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-lg text-sky-800 leading-relaxed">
-                    উত্তরবঙ্গের প্রতিটি মানুষের কাছে সহজে স্বাস্থ্যসেবা পৌঁছে
-                    দেওয়া। আমরা চাই প্রযুক্তির মাধ্যমে স্বাস্থ্যসেবাকে আরও
-                    সহজলভ্য এবং কার্যকর করতে।
-                  </p>
+                    {_t("উত্তরবঙ্গের প্রতিটি মানুষের কাছে সহজে স্বাস্থ্যসেবা পৌঁছে দেওয়া। আমরা চাই প্রযুক্তির মাধ্যমে স্বাস্থ্যসেবাকে আরও সহজলভ্য এবং কার্যকর করতে।")}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -199,15 +195,11 @@ export default function AboutPage() {
                 <CardHeader className="text-center">
                   <Award className="w-12 h-12 text-sky-600 mx-auto mb-4" />
                   <CardTitle className="text-2xl text-sky-900">
-                    আমাদের উদ্দেশ্য
-                  </CardTitle>
+                    {_t("আমাদের উদ্দেশ্য")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-lg text-sky-800 leading-relaxed">
-                    স্থানীয় স্বাস্থ্যসেবায় মানুষের আস্থা, সচেতনতা এবং
-                    প্রবেশাধিকার বৃদ্ধি করা। ডাক্তার ও রোগীর মধ্যে একটি
-                    নির্ভরযোগ্য সেতু তৈরি করা।
-                  </p>
+                    {_t("স্থানীয় স্বাস্থ্যসেবায় মানুষের আস্থা, সচেতনতা এবং প্রবেশাধিকার বৃদ্ধি করা। ডাক্তার ও রোগীর মধ্যে একটি নির্ভরযোগ্য সেতু তৈরি করা।")}</p>
                 </CardContent>
               </Card>
             </motion.div>
@@ -224,11 +216,9 @@ export default function AboutPage() {
         >
           <motion.div variants={fadeInUp} className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-sky-900 mb-4">
-              প্রশ্নোত্তর
-            </h2>
+              {_t("প্রশ্নোত্তর")}</h2>
             <p className="text-lg text-sky-700">
-              সচরাচর জিজ্ঞাসিত প্রশ্নের উত্তর
-            </p>
+              {_t("সচরাচর জিজ্ঞাসিত প্রশ্নের উত্তর")}</p>
           </motion.div>
 
           <motion.div variants={fadeInUp}>
@@ -242,10 +232,10 @@ export default function AboutPage() {
                       className="border-sky-200"
                     >
                       <AccordionTrigger className="text-left text-sky-900 hover:text-sky-700 font-medium">
-                        {faq.question}
+                        {_t(faq.question)}
                       </AccordionTrigger>
                       <AccordionContent className="text-sky-800 leading-relaxed">
-                        {faq.answer}
+                        {_t(faq.answer)}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
@@ -265,11 +255,9 @@ export default function AboutPage() {
         >
           <motion.div variants={fadeInUp} className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-sky-900 mb-4">
-              যোগাযোগ করুন
-            </h2>
+              {_t("যোগাযোগ করুন")}</h2>
             <p className="text-lg text-sky-700">
-              আপনার যেকোনো প্রশ্ন বা মতামত আমাদের জানান
-            </p>
+              {_t("আপনার যেকোনো প্রশ্ন বা মতামত আমাদের জানান")}</p>
           </motion.div>
 
           <motion.div variants={fadeInUp}>
@@ -283,12 +271,9 @@ export default function AboutPage() {
                   >
                     <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
                     <h3 className="text-2xl font-bold text-green-700 mb-2">
-                      সফলভাবে পাঠানো হয়েছে!
-                    </h3>
+                      {_t("সফলভাবে পাঠানো হয়েছে!")}</h3>
                     <p className="text-green-600">
-                      আপনার বার্তা সফলভাবে পাঠানো হয়েছে। আমরা শীঘ্রই আপনার সাথে
-                      যোগাযোগ করব।
-                    </p>
+                      {_t("আপনার বার্তা সফলভাবে পাঠানো হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।")}</p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -298,8 +283,7 @@ export default function AboutPage() {
                           htmlFor="name"
                           className="text-sm font-medium text-sky-900"
                         >
-                          নাম *
-                        </label>
+                          {_t("নাম *")}</label>
                         <Input
                           id="name"
                           name="name"
@@ -307,7 +291,7 @@ export default function AboutPage() {
                           onChange={handleInputChange}
                           required
                           className="border-sky-300 focus:border-sky-500"
-                          placeholder="আপনার পূর্ণ নাম লিখুন"
+                          placeholder={_t("আপনার পূর্ণ নাম লিখুন")}
                         />
                       </div>
                       <div className="space-y-2">
@@ -315,8 +299,7 @@ export default function AboutPage() {
                           htmlFor="email"
                           className="text-sm font-medium text-sky-900"
                         >
-                          ইমেইল *
-                        </label>
+                          {_t("ইমেইল *")}</label>
                         <Input
                           id="email"
                           name="email"
@@ -325,7 +308,7 @@ export default function AboutPage() {
                           onChange={handleInputChange}
                           required
                           className="border-sky-300 focus:border-sky-500"
-                          placeholder="your@email.com"
+                          placeholder={_t("your@email.com")}
                         />
                       </div>
                     </div>
@@ -334,15 +317,14 @@ export default function AboutPage() {
                         htmlFor="phone"
                         className="text-sm font-medium text-sky-900"
                       >
-                        মোবাইল নম্বর
-                      </label>
+                        {_t("মোবাইল নম্বর")}</label>
                       <Input
                         id="phone"
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
                         className="border-sky-300 focus:border-sky-500"
-                        placeholder="০১৭xxxxxxxx"
+                        placeholder={_t("০১৭xxxxxxxx")}
                       />
                     </div>
                     <div className="space-y-2">
@@ -350,8 +332,7 @@ export default function AboutPage() {
                         htmlFor="message"
                         className="text-sm font-medium text-sky-900"
                       >
-                        বার্তা *
-                      </label>
+                        {_t("বার্তা *")}</label>
                       <Textarea
                         id="message"
                         name="message"
@@ -360,7 +341,7 @@ export default function AboutPage() {
                         required
                         rows={5}
                         className="border-sky-300 focus:border-sky-500"
-                        placeholder="আপনার বার্তা বা প্রশ্ন লিখুন..."
+                        placeholder={_t("আপনার বার্তা বা প্রশ্ন লিখুন...")}
                       />
                     </div>
                     <Button
@@ -371,13 +352,11 @@ export default function AboutPage() {
                       {isSubmitting ? (
                         <>
                           <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                          পাঠানো হচ্ছে...
-                        </>
+                          {_t("পাঠানো হচ্ছে...")}</>
                       ) : (
                         <>
                           <Send className="w-4 h-4 mr-2" />
-                          বার্তা পাঠান
-                        </>
+                          {_t("বার্তা পাঠান")}</>
                       )}
                     </Button>
                   </form>
@@ -397,8 +376,7 @@ export default function AboutPage() {
         >
           <motion.div variants={fadeInUp} className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-sky-900 mb-4">
-              সহায়তা ও জরুরি যোগাযোগ
-            </h2>
+              {_t("সহায়তা ও জরুরি যোগাযোগ")}</h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -407,18 +385,16 @@ export default function AboutPage() {
                 <CardHeader className="text-center">
                   <Phone className="w-12 h-12 text-sky-600 mx-auto mb-4" />
                   <CardTitle className="text-xl text-sky-900">
-                    সাধারণ সহায়তা
-                  </CardTitle>
+                    {_t("সাধারণ সহায়তা")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center space-y-4">
                   <div className="text-2xl font-bold text-sky-800">
-                    {SITE_PHONE}
+                    {_t(SITE_PHONE)}
                   </div>
-                  <p className="text-sky-700">সকাল ৯টা থেকে রাত ৯টা পর্যন্ত</p>
+                  <p className="text-sky-700">{_t("সকাল ৯টা থেকে রাত ৯টা পর্যন্ত")}</p>
                   <Button asChild className="w-full bg-sky-600 hover:bg-sky-700"><a href={`tel:${SITE_PHONE}`}>
                     <Phone className="w-4 h-4 mr-2" />
-                    এখনই কল করুন
-                  </a></Button>
+                    {_t("এখনই কল করুন")}</a></Button>
                 </CardContent>
               </Card>
             </motion.div>
@@ -428,20 +404,17 @@ export default function AboutPage() {
                 <CardHeader className="text-center">
                   <Phone className="w-12 h-12 text-red-600 mx-auto mb-4" />
                   <CardTitle className="text-xl text-red-900">
-                    জরুরি অ্যাম্বুলেন্স
-                  </CardTitle>
+                    {_t("জরুরি অ্যাম্বুলেন্স")}</CardTitle>
                 </CardHeader>
                 <CardContent className="text-center space-y-4">
                   <div className="text-2xl font-bold text-red-800">
-                    {EMERGENCY_PHONE}
+                    {_t(EMERGENCY_PHONE)}
                   </div>
                   <Badge variant="destructive" className="text-sm">
-                    ২৪/৭ উপলব্ধ
-                  </Badge>
+                    {_t("২৪/৭ উপলব্ধ")}</Badge>
                   <Button asChild className="w-full bg-red-600 hover:bg-red-700"><a href={`tel:${EMERGENCY_PHONE}`}>
                     <Phone className="w-4 h-4 mr-2" />
-                    জরুরি কল
-                  </a></Button>
+                    {_t("জরুরি কল")}</a></Button>
                 </CardContent>
               </Card>
             </motion.div>
@@ -453,8 +426,8 @@ export default function AboutPage() {
                 <div className="flex items-center justify-center gap-4">
                   <Mail className="w-6 h-6 text-sky-600" />
                   <div>
-                    <p className="text-sky-900 font-medium">ইমেইল সহায়তা</p>
-                    <p className="text-sky-700">{SITE_EMAIL}</p>
+                    <p className="text-sky-900 font-medium">{_t("ইমেইল সহায়তা")}</p>
+                    <p className="text-sky-700">{_t(SITE_EMAIL)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -472,8 +445,7 @@ export default function AboutPage() {
         >
           <motion.div variants={fadeInUp} className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-sky-900 mb-4">
-              আমাদের অবস্থান
-            </h2>
+              {_t("আমাদের অবস্থান")}</h2>
           </motion.div>
 
           <motion.div variants={fadeInUp}>
@@ -481,7 +453,7 @@ export default function AboutPage() {
               <CardContent className="p-0">
                 <div className="relative h-64 md:h-96 bg-sky-100">
                   <iframe
-                    src="https://www.google.com/maps?q=Khulna+Sadar,+Khulna,+Bangladesh&output=embed" title="খুলনা সদর, খুলনা"
+                    src="https://www.google.com/maps?q=Khulna+Sadar,+Khulna,+Bangladesh&output=embed" title={_t("খুলনা সদর, খুলনা")}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
@@ -495,15 +467,13 @@ export default function AboutPage() {
                   <div className="flex items-center justify-center gap-2 mb-2">
                     <MapPin className="w-5 h-5 text-sky-600" />
                     <h3 className="text-lg font-semibold text-sky-900">
-                      আমাদের ঠিকানা
-                    </h3>
+                      {_t("আমাদের ঠিকানা")}</h3>
                   </div>
                   <p className="text-sky-800">
-                    {SITE_ADDRESS}
+                    {_t(SITE_ADDRESS)}
                   </p>
                   <p className="text-sky-700 text-sm mt-2">
-                    বাংলাদেশ
-                  </p>
+                    {_t("বাংলাদেশ")}</p>
                 </div>
               </CardContent>
             </Card>
@@ -521,69 +491,64 @@ export default function AboutPage() {
         <div className="max-w-5xl mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
-              <h3 className="text-xl font-bold">আপনার স্বাস্থ্য</h3>
+              <h3 className="text-xl font-bold">{_t("আপনার স্বাস্থ্য")}</h3>
               <p className="text-sky-200">
-                উত্তরবঙ্গের সবচেয়ে বিশ্বস্ত স্বাস্থ্যসেবা প্ল্যাটফর্ম
-              </p>
+                {_t("উত্তরবঙ্গের সবচেয়ে বিশ্বস্ত স্বাস্থ্যসেবা প্ল্যাটফর্ম")}</p>
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-semibold">দ্রুত লিংক</h4>
+              <h4 className="font-semibold">{_t("দ্রুত লিংক")}</h4>
               <div className="space-y-2 text-sky-200">
                 <p>
                   <a href="/" className="hover:text-white transition-colors">
-                    হোম
-                  </a>
+                    {_t("হোম")}</a>
                 </p>
                 <p>
                   <a
                     href="/doctors"
                     className="hover:text-white transition-colors"
                   >
-                    ডাক্তার
-                  </a>
+                    {_t("ডাক্তার")}</a>
                 </p>
                 <p>
                   <a
                     href="/hospitals"
                     className="hover:text-white transition-colors"
                   >
-                    হাসপাতাল
-                  </a>
+                    {_t("হাসপাতাল")}</a>
                 </p>
                 <p>
                   <a
                     href="/blog"
                     className="hover:text-white transition-colors"
                   >
-                    ব্লগ
-                  </a>
+                    {_t("ব্লগ")}</a>
                 </p>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-semibold">সেবাসমূহ</h4>
+              <h4 className="font-semibold">{_t("সেবাসমূহ")}</h4>
               <div className="space-y-2 text-sky-200">
-                <p>অ্যাপয়েন্টমেন্ট</p>
-                <p>রক্তদাতা</p>
-                <p>অ্যাম্বুলেন্স</p>
-                <p>স্বাস্থ্য পরামর্শ</p>
+                <p>{_t("অ্যাপয়েন্টমেন্ট")}</p>
+                <p>{_t("রক্তদাতা")}</p>
+                <p>{_t("অ্যাম্বুলেন্স")}</p>
+                <p>{_t("স্বাস্থ্য পরামর্শ")}</p>
               </div>
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-semibold">যোগাযোগ</h4>
+              <h4 className="font-semibold">{_t("যোগাযোগ")}</h4>
               <div className="space-y-2 text-sky-200">
-                <p>📞 {SITE_PHONE}</p>
-                <p>📧 {SITE_EMAIL}</p>
-                <p>📍 {SITE_ADDRESS}</p>
+                <p>📞 {_t(SITE_PHONE)}</p>
+                <p>📧 {_t(SITE_EMAIL)}</p>
+                <p>📍 {_t(SITE_ADDRESS)}</p>
               </div>
             </div>
           </div>
 
           <div className="border-t border-sky-800 mt-8 pt-8 text-center text-sky-200">
-            <p>© ২০২৫ আপনার স্বাস্থ্য. All rights reserved.</p>
+            <p>{_t("© ২০২৫ আপনার স্বাস্থ্য. All rights reserved.")}</p>
           </div>
         </div>
       </motion.footer>

@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage as useInterfaceLanguage } from "@/lib/localization/language";
 import * as React from "react"
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react"
@@ -148,6 +149,8 @@ function CarouselPrevious({
   size = "icon",
   ...props
 }) {
+  const { t: _t, locale: _locale } = useInterfaceLanguage();
+
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -162,7 +165,7 @@ function CarouselPrevious({
       onClick={scrollPrev}
       {...props}>
       <ArrowLeft />
-      <span className="sr-only">Previous slide</span>
+      <span className="sr-only">{_t("Previous slide")}</span>
     </Button>
   );
 }
@@ -173,6 +176,8 @@ function CarouselNext({
   size = "icon",
   ...props
 }) {
+  const { t: _t, locale: _locale } = useInterfaceLanguage();
+
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -187,7 +192,7 @@ function CarouselNext({
       onClick={scrollNext}
       {...props}>
       <ArrowRight />
-      <span className="sr-only">Next slide</span>
+      <span className="sr-only">{_t("Next slide")}</span>
     </Button>
   );
 }

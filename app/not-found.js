@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage as useInterfaceLanguage } from "@/lib/localization/language";
 import { motion } from "framer-motion";
 import { Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 
 export default function NotFound() {
+  const { t: _t, locale: _locale } = useInterfaceLanguage();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 to-blue-50 flex items-center justify-center p-4">
       <motion.div
@@ -22,7 +25,7 @@ export default function NotFound() {
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
               className="w-24 h-24 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-6"
             >
-              <span className="text-4xl font-bold text-sky-500">৪০৪</span>
+              <span className="text-4xl font-bold text-sky-500">{_t("৪০৪")}</span>
             </motion.div>
 
             <motion.h1
@@ -31,8 +34,7 @@ export default function NotFound() {
               transition={{ delay: 0.4 }}
               className="text-2xl font-bold text-sky-800 mb-4"
             >
-              পৃষ্ঠাটি খুঁজে পাওয়া যায়নি
-            </motion.h1>
+              {_t("পৃষ্ঠাটি খুঁজে পাওয়া যায়নি")}</motion.h1>
 
             <motion.p
               initial={{ opacity: 0 }}
@@ -40,9 +42,7 @@ export default function NotFound() {
               transition={{ delay: 0.6 }}
               className="text-sky-600 mb-8"
             >
-              দুঃখিত, আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি পাওয়া যায়নি। এটি সরানো,
-              মুছে ফেলা বা অস্থায়ীভাবে অনুপলব্ধ হতে পারে।
-            </motion.p>
+              {_t("দুঃখিত, আপনি যে পৃষ্ঠাটি খুঁজছেন সেটি পাওয়া যায়নি। এটি সরানো, মুছে ফেলা বা অস্থায়ীভাবে অনুপলব্ধ হতে পারে।")}</motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -53,8 +53,7 @@ export default function NotFound() {
               <Link href="/">
                 <Button className="w-full bg-sky-500 hover:bg-sky-600">
                   <Home className="w-4 h-4 mr-2" />
-                  হোমে ফিরে যান
-                </Button>
+                  {_t("হোমে ফিরে যান")}</Button>
               </Link>
 
               <Button
@@ -63,8 +62,7 @@ export default function NotFound() {
                 onClick={() => window.history.back()}
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                পূর্ববর্তী পৃষ্ঠায় ফিরুন
-              </Button>
+                {_t("পূর্ববর্তী পৃষ্ঠায় ফিরুন")}</Button>
             </motion.div>
           </CardContent>
         </Card>

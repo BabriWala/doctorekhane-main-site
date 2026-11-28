@@ -1,8 +1,11 @@
 "use client";
 
+import { useLanguage as useInterfaceLanguage } from "@/lib/localization/language";
 import { motion } from "framer-motion";
 
 export default function Loading() {
+  const { t: _t, locale: _locale } = useInterfaceLanguage();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 to-blue-50 flex items-center justify-center">
       <div className="text-center">
@@ -21,8 +24,7 @@ export default function Loading() {
           transition={{ delay: 0.2 }}
           className="text-sky-600 font-medium"
         >
-          লোড হচ্ছে...
-        </motion.p>
+          {_t("লোড হচ্ছে...")}</motion.p>
       </div>
     </div>
   );

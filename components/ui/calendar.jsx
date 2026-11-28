@@ -1,5 +1,7 @@
 "use client"
 
+import { useLanguage } from "@/lib/localization/language";
+import { bn, enGB } from "date-fns/locale";
 import * as React from "react"
 import {
   ChevronDownIcon,
@@ -21,10 +23,12 @@ function Calendar({
   components,
   ...props
 }) {
+  const { language, locale } = useLanguage();
   const defaultClassNames = getDefaultClassNames()
 
   return (
     <DayPicker
+      locale={language === "bn" ? bn : enGB}
       showOutsideDays={showOutsideDays}
       className={cn(
         "bg-background group/calendar p-3 [--cell-size:--spacing(8)] [[data-slot=card-content]_&]:bg-transparent [[data-slot=popover-content]_&]:bg-transparent",
@@ -35,7 +39,7 @@ function Calendar({
       captionLayout={captionLayout}
       formatters={{
         formatMonthDropdown: (date) =>
-          date.toLocaleString("default", { month: "short" }),
+          date.toLocaleString(locale, { month: "short" }),
         ...formatters,
       }}
       classNames={{
