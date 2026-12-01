@@ -6,7 +6,7 @@ const Context = createContext({ language: 'bn', locale: 'bn-BD', enabled: false,
 export { getLocale } from "./runtime";
 import { normalize, translate, setLanguageRuntime, setTranslationRuntime } from "./runtime";
 
-export function LanguageProvider({ children, title = 'Trusted healthcare' }) {
+export function LanguageProvider({ children }) {
   const [language, setCurrent] = useState('bn');
   const [catalog, setCatalog] = useState({ enabled: false, entries: [], defaultLanguage: 'bn' });
   const [ready, setReady] = useState(false);
@@ -49,9 +49,6 @@ export function LanguageProvider({ children, title = 'Trusted healthcare' }) {
   }, [catalog.entries]);
   setTranslationRuntime(entries, catalog.enabled);
   const t = useCallback((value, variables) => translate(value, language, entries, catalog.enabled, variables), [language, entries, catalog.enabled]);
-  useEffect(() => {
-    if (ready) document.title = `${t('ডাক্তার এখানে')} | ${t(title)}`;
-  }, [ready, t, title]);
   const context = useMemo(() => ({ language, locale: language === 'en' ? 'en-GB' : 'bn-BD', enabled: catalog.enabled, setLanguage, t, refresh }), [language, catalog.enabled, setLanguage, t, refresh]);
   if (!ready) return <div role="status" className="flex min-h-screen items-center justify-center p-6 text-center"><div>{failed ? <><p>{language === 'bn' ? 'ভাষার তথ্য লোড করা যায়নি।' : 'Language settings could not be loaded.'}</p><button type="button" className="mt-4 rounded border px-5 py-2" onClick={refresh}>{language === 'bn' ? 'আবার চেষ্টা করুন' : 'Try again'}</button></> : <span aria-label={language === 'bn' ? 'লোড হচ্ছে' : 'Loading'} className="block h-8 w-8 animate-spin rounded-full border-4 border-sky-200 border-t-sky-700" />}</div></div>;
   return <Context.Provider value={context}><div className="contents" onInputCapture={event => { if (event.target.dataset?.localizedValidity) { event.target.setCustomValidity(''); delete event.target.dataset.localizedValidity; } }} onChangeCapture={event => { if (event.target.dataset?.localizedValidity) { event.target.setCustomValidity(''); delete event.target.dataset.localizedValidity; } }} onInvalidCapture={event => {

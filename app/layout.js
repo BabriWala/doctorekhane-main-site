@@ -5,8 +5,8 @@ import DoctorBottomNav, { MobileNavigationProvider } from "@/components/DoctorBo
 import ClientProviders from "./client-providers";
 
 export const metadata = {
-  title: "ডাক্তার এখানে | বিশ্বস্ত স্বাস্থ্যসেবা",
-  description: "বাংলাদেশের ডাক্তার ও হাসপাতাল খুঁজুন, রিভিউ দেখুন এবং অ্যাপয়েন্টমেন্ট নিন।",
+  title: "Best Doctors, Hospitals & Ambulance in Khulna | Doctor Ekhane",
+  description: "Find the best specialist doctors, hospitals, emergency ambulance & blood donors in Khulna. Get chamber addresses, visiting hours & serials on Doctor Ekhane.",
 };
 
 export default function RootLayout({ children }) {
