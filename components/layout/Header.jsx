@@ -3,7 +3,7 @@ import { useLanguage as useInterfaceLanguage } from "@/lib/localization/language
 import { LanguageSwitcher } from "@/lib/localization/language";
 import { X } from "lucide-react";
 import { Menu } from "lucide-react";
-import { Stethoscope } from "lucide-react";
+import BrandMark from "@/components/BrandMark";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Button } from "../ui/button";
@@ -21,9 +21,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex min-w-0 items-center space-x-2" onClick={() => setMobileMenuOpen(false)}>
-            <div className="w-10 h-10 bg-gradient-to-br from-sky-400 to-blue-500 rounded-xl flex items-center justify-center">
-              <Stethoscope className="w-6 h-6 text-white" />
-            </div>
+            <BrandMark />
             <span className="truncate text-lg font-bold text-sky-900 sm:text-xl">
               {_t("ডাক্তার এখানে")}</span>
           </Link>

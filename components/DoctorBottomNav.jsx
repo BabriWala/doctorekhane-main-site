@@ -5,7 +5,7 @@ import { SITE_PHONE } from "@/lib/contact";
 import { createContext, useContext, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Stethoscope, HeartPulse, MessageCircle, Phone } from "lucide-react";
+import { Building2, Stethoscope, Home, MessageCircle, Phone } from "lucide-react";
 
 const NavigationContext = createContext(null);
 export function MobileNavigationProvider({ children }) {
@@ -22,10 +22,10 @@ export default function DoctorBottomNav() {
   const doctor = doctorNavigation?.pathname === pathname ? doctorNavigation.doctor : null;
   const phone = SITE_PHONE;
   const items = [
+    [Home, "Home", "/", "/"],
     [Stethoscope, "Doctor", "/doctors", "/doctors"],
-    [Building2, "Hospital", "/hospitals", "/hospitals"],
     [MessageCircle, "Chat", "/dashboard/patient/messages", "/dashboard/patient/messages"],
-    [HeartPulse, "Health Check", "/blog", "/blog"],
+    [Building2, "Hospital", "/hospitals", "/hospitals"],
   ];
   const itemClass = "flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600";
   return <nav aria-label={_t("Mobile quick actions")} className="fixed inset-x-0 bottom-0 z-40 rounded-t-2xl border-t border-sky-200 bg-white/95 px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(3,105,161,0.16)] backdrop-blur-md md:hidden">

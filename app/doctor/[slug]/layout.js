@@ -6,7 +6,7 @@ export async function generateMetadata({ params }) {
   const backend = process.env.NEXT_PUBLIC_BACKEND_URL || `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4002'}/api`;
   let response;
   try {
-    response = await fetch(`${backend.replace(/\/$/, '')}/doctor/${encodeURIComponent(slug)}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    response = await fetch(`${backend.replace(/\/$/, '')}/doctor/${encodeURIComponent(slug)}`, { next: { revalidate: 60 }, signal: AbortSignal.timeout(5000) });
   } catch {
     return { title: 'Doctor profile | Doctor Ekhane', description: 'View doctor details, chamber addresses and appointment information on Doctor Ekhane.' };
   }
