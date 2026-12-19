@@ -47,7 +47,7 @@ export function LanguageProvider({ children }) {
     for (const entry of catalog.entries) for (const language of ['en', 'bn']) if (entry[language] && !result.has(normalize(entry[language]))) result.set(normalize(entry[language]), entry);
     return result;
   }, [catalog.entries]);
-  setTranslationRuntime(entries, catalog.enabled);
+  setTranslationRuntime(entries, catalog.enabled, catalog.periods);
   const t = useCallback((value, variables) => translate(value, language, entries, catalog.enabled, variables), [language, entries, catalog.enabled]);
   const context = useMemo(() => ({ language, locale: language === 'en' ? 'en-GB' : 'bn-BD', enabled: catalog.enabled, periods: catalog.periods, setLanguage, t, refresh }), [language, catalog.enabled, catalog.periods, setLanguage, t, refresh]);
   if (!ready) return <div role="status" className="flex min-h-screen items-center justify-center p-6 text-center"><div>{failed ? <><p>{language === 'bn' ? 'ভাষার তথ্য লোড করা যায়নি।' : 'Language settings could not be loaded.'}</p><button type="button" className="mt-4 rounded border px-5 py-2" onClick={refresh}>{language === 'bn' ? 'আবার চেষ্টা করুন' : 'Try again'}</button></> : <span aria-label={language === 'bn' ? 'লোড হচ্ছে' : 'Loading'} className="block h-8 w-8 animate-spin rounded-full border-4 border-sky-200 border-t-sky-700" />}</div></div>;
