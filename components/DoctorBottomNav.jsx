@@ -24,7 +24,7 @@ export default function DoctorBottomNav() {
   const items = [
     [Home, "Home", "/", "/"],
     [Stethoscope, "Doctor", "/doctors", "/doctors"],
-    [MessageCircle, "Chat", "/dashboard/patient/messages", "/dashboard/patient/messages"],
+    [MessageCircle, "Chat", "https://wa.me/" + (process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP || SITE_PHONE).replace(/\D/g, "").replace(/^01/, "8801"), "/chat"],
     [Building2, "Hospital", "/hospitals", "/hospitals"],
   ];
   const itemClass = "flex min-h-[56px] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600";
